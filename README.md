@@ -108,8 +108,12 @@ Nunca use a chave `service_role` / secret nessas variáveis.
 │   │       └── [studentId]/
 │   │           ├── layout.tsx       # Layout do detalhe, com botão voltar
 │   │           └── page.tsx         # Detalhe do estudante (Server Component)
-│   ├── components/students/student-card.tsx   # Cartão de estudante (não usado nas rotas atuais)
+│   ├── components/
+│   │   ├── ui/                      # button.tsx, text-field.tsx, status-badge.tsx (variantes com CVA)
+│   │   ├── theme/                   # theme-provider.tsx, theme-toggle.tsx, theme-script.tsx (anti-FOUC)
+│   │   └── students/student-card.tsx   # Cartão de estudante (não usado nas rotas atuais)
 │   ├── lib/
+│   │   ├── utils/cn.ts              # Composição de classes (clsx + tailwind-merge)
 │   │   ├── data/index.ts            # listStudents e getStudent (consultam o Supabase)
 │   │   └── supabase/
 │   │       ├── client.ts            # Cliente Supabase para o navegador
@@ -130,6 +134,15 @@ Nunca use a chave `service_role` / secret nessas variáveis.
 - **Sem RLS:** este marco é só de leitura, com dados fictícios e acesso público pela chave anon. O RLS definitivo será configurado quando a autenticação estiver pronta.
 - **Leitura no servidor:** as páginas são Server Components e consultam o Supabase no servidor; `loading.tsx` e `error.tsx` tratam espera e falha.
 
+## Decisões de design
+
+- **Tokens:** cores, raio de borda, largura máxima e fontes são variáveis CSS em `src/app/globals.css`, expostas ao Tailwind com `@theme inline`. Os componentes usam classes como `bg-surface`, `text-muted` e `rounded-card`, sem cores literais nem valores arbitrários no JSX.
+- **Paleta:** base neutra (azul-acinzentado) com índigo como cor primária; verde, âmbar e vermelho para sucesso, atenção e erro. Pares de texto e fundo escolhidos para contraste mínimo de 4,5:1 nos dois temas.
+- **Tema claro/escuro:** alternável com o botão do cabeçalho. O tema fica em `data-theme` no `<html>`, é guardado em `localStorage` e, na primeira visita, segue a preferência do sistema. Um script inline no `<head>` define o tema antes da primeira pintura, evitando o flash (FOUC).
+- **Componentes:** `Button`, `TextField` e `StatusBadge` usam CVA com `variant` e `size` tipados; `cn()` resolve conflitos de classes.
+- **Acessibilidade:** `focus-visible` com contorno de 2 px em todos os links, botões e campos; rótulo associado ao campo de busca; estados de carregamento e erro com `role` adequado.
+- **Breakpoints:** mobile primeiro. A lista tem 1 coluna no mobile (375 px), 2 colunas a partir de `md` (768 px) e 3 a partir de `lg` (1280 px). O cabeçalho e a busca empilham abaixo de `sm`.
+
 ## Limitações conhecidas
 
-Dados fictícios, sem autenticação, sem RLS, operações apenas de leitura. A estilização do capítulo 5 (tokens, CVA, tema claro/escuro) ainda não foi aplicada.
+Dados fictícios, sem autenticação, sem RLS, operações apenas de leitura.

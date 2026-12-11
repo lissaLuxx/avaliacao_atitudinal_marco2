@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function StudentDetailLayout({
   children,
@@ -7,7 +8,10 @@ export default function StudentDetailLayout({
 }) {
   return (
     <>
-      <Link href="/students" className="mb-6 inline-block underline">
+      <Link
+        href="/students"
+        className={buttonVariants({ variant: "secondary", size: "sm", className: "mb-6" })}
+      >
         ← Voltar
       </Link>
       {children}

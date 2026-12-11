@@ -1,4 +1,5 @@
 import { notFound } from "next/navigation";
+import { StatusBadge } from "@/components/ui/status-badge";
 import { getStudent } from "@/lib/data";
 
 export default async function StudentPage({
@@ -10,10 +11,10 @@ export default async function StudentPage({
   const s = await getStudent(studentId);
   if (!s) notFound();
 
-  const rows: [string, string | number][] = [
+  const rows: [string, React.ReactNode][] = [
     ["Nome", s.nome],
     ["Matrícula", s.matricula],
-    ["Status", s.status],
+    ["Status", <StatusBadge key="status" status={s.status} />],
     ["Nº de chamada", s.numeroChamada],
     ["E-mail institucional", s.emailInstitucional],
     ["Turma", s.turmaId],
@@ -22,11 +23,11 @@ export default async function StudentPage({
   ];
 
   return (
-    <dl className="grid gap-4">
+    <dl className="grid grid-cols-1 gap-4 rounded-card border border-border bg-surface p-4 sm:grid-cols-2 sm:p-6">
       {rows.map(([k, v]) => (
-        <div key={k}>
-          <dt className="text-xs font-medium text-slate-500">{k}</dt>
-          <dd>{v}</dd>
+        <div key={k} className="min-w-0">
+          <dt className="text-xs font-medium text-muted">{k}</dt>
+          <dd className="mt-1 break-words">{v}</dd>
         </div>
       ))}
     </dl>

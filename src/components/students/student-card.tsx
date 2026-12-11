@@ -16,9 +16,9 @@ const STATUS_LABELS: Record<StudentStatus, string> = {
 };
 
 const STATUS_STYLES: Record<StudentStatus, string> = {
-  active: "bg-emerald-50 text-emerald-700 border-emerald-200",
-  inactive: "bg-slate-100 text-slate-700 border-slate-200",
-  transferred: "bg-amber-50 text-amber-700 border-amber-200",
+  active: "bg-success-soft text-success border-transparent",
+  inactive: "bg-neutral-soft text-muted border-transparent",
+  transferred: "bg-warning-soft text-warning border-transparent",
 };
 
 export function StudentCard({
@@ -34,16 +34,16 @@ export function StudentCard({
     <article
       aria-label={`Cartão do estudante ${student.nome}`}
       onClick={onSelect ? () => onSelect(student) : undefined}
-      className={`rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-shadow hover:shadow-md ${
+      className={`rounded-card border border-border bg-surface p-5 shadow-sm transition-shadow hover:shadow-md ${
         onSelect ? "cursor-pointer" : ""
       }`}
     >
-      <header className="mb-4 flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+      <header className="mb-4 flex items-start justify-between gap-3 border-b border-border pb-3">
         <div>
-          <h2 className="text-base font-semibold text-slate-900">
+          <h2 className="text-base font-semibold text-foreground">
             {student.nome}
           </h2>
-          <p className="mt-0.5 text-xs text-slate-500">
+          <p className="mt-0.5 text-xs text-muted">
             Chamada nº {student.numeroChamada}
           </p>
         </div>
@@ -58,27 +58,27 @@ export function StudentCard({
 
       <dl className="grid grid-cols-1 gap-3 text-sm sm:grid-cols-2">
         <div>
-          <dt className="text-xs font-medium text-slate-500">Matrícula</dt>
-          <dd className="mt-0.5 font-mono text-slate-900">
+          <dt className="text-xs font-medium text-muted">Matrícula</dt>
+          <dd className="mt-0.5 font-mono text-foreground">
             {student.matricula}
           </dd>
         </div>
 
         <div>
-          <dt className="text-xs font-medium text-slate-500">
+          <dt className="text-xs font-medium text-muted">
             E-mail Institucional
           </dt>
-          <dd className="mt-0.5 truncate text-slate-700" title={student.emailInstitucional}>
+          <dd className="mt-0.5 truncate text-muted" title={student.emailInstitucional}>
             {student.emailInstitucional}
           </dd>
         </div>
 
         {averageScore !== undefined && (
           <div>
-            <dt className="text-xs font-medium text-slate-500">
+            <dt className="text-xs font-medium text-muted">
               Média Atitudinal
             </dt>
-            <dd className="mt-0.5 font-medium text-slate-900">
+            <dd className="mt-0.5 font-medium text-foreground">
               {averageScore.toFixed(1)}
             </dd>
           </div>
@@ -86,10 +86,10 @@ export function StudentCard({
 
         {lastEvaluationDate && (
           <div>
-            <dt className="text-xs font-medium text-slate-500">
+            <dt className="text-xs font-medium text-muted">
               Última Avaliação
             </dt>
-            <dd className="mt-0.5 text-slate-900">
+            <dd className="mt-0.5 text-foreground">
               {new Date(lastEvaluationDate).toLocaleDateString("pt-BR")}
             </dd>
           </div>

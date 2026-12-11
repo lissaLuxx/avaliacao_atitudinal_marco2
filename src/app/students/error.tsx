@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/ui/button";
+
 export default function Error({
   error,
   unstable_retry,
@@ -8,12 +10,15 @@ export default function Error({
   unstable_retry: () => void;
 }) {
   return (
-    <div role="alert" className="rounded-xl border border-red-200 bg-red-50 p-6 text-red-800">
+    <div
+      role="alert"
+      className="rounded-card border border-danger bg-danger-soft p-6 text-danger"
+    >
       <p className="font-semibold">Erro ao carregar estudantes</p>
       <p className="mt-1 text-sm">{error.message}</p>
-      <button onClick={() => unstable_retry()} className="mt-4 underline">
+      <Button className="mt-4" variant="secondary" onClick={() => unstable_retry()}>
         Tentar novamente
-      </button>
+      </Button>
     </div>
   );
 }
