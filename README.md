@@ -4,7 +4,7 @@ Sistema web para acompanhamento atitudinal de estudantes, integrando avaliação
 
 **Escopo deste marco:** listagem e detalhe de estudantes, em modo somente leitura, com dados em um banco PostgreSQL (Supabase) e aplicação Next.js hospedada na Vercel.
 
-**URL pública:** _<colar aqui a URL da Vercel>_
+**URL pública:** https://avaliacao-atitudinal-marco2-wheat.vercel.app
 
 ## Integrantes da Equipe
 
