@@ -1,6 +1,12 @@
 import type { Student, StudentStatus, UUID } from "@/types/domain";
 import type { Database } from "@/types/database.types";
 import { createClient } from "@/lib/supabase/server";
+import { MOCK_STUDENTS } from "./students";
+
+// Modo demonstração: sem variáveis do Supabase, usa os dados mock em memória.
+const DEMO_MODE =
+  !process.env.NEXT_PUBLIC_SUPABASE_URL ||
+  !process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY;
 
 type StudentRow = Database["public"]["Tables"]["students"]["Row"];
 
@@ -19,6 +25,7 @@ function toStudent(row: StudentRow): Student {
 }
 
 export async function listStudents(): Promise<Student[]> {
+  if (DEMO_MODE) return MOCK_STUDENTS.map((s) => ({ ...s }));
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("students")
@@ -30,6 +37,10 @@ export async function listStudents(): Promise<Student[]> {
 
 /** Retorna `null` caso o identificador não exista. */
 export async function getStudent(id: UUID): Promise<Student | null> {
+  if (DEMO_MODE) {
+    const found = MOCK_STUDENTS.find((s) => s.id === id);
+    return found ? { ...found } : null;
+  }
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("students")

@@ -1,26 +1,76 @@
 @import "tailwindcss";
 
+/* Tokens de design. Tema claro é o padrão; o escuro é ativado por data-theme="dark". */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f8fafc;
+  --surface: #ffffff;
+  --foreground: #0f172a;
+  --muted: #475569;
+  --border: #cbd5e1;
+  --primary: #4338ca;
+  --primary-foreground: #ffffff;
+  --danger: #b91c1c;
+  --danger-soft: #fef2f2;
+  --success: #166534;
+  --success-soft: #dcfce7;
+  --warning: #92400e;
+  --warning-soft: #fef3c7;
+  --neutral-soft: #e2e8f0;
+  --ring: #4338ca;
+}
+
+[data-theme="dark"] {
+  --background: #0b1020;
+  --surface: #131a2e;
+  --foreground: #e6e9f2;
+  --muted: #a3adc2;
+  --border: #36405f;
+  --primary: #a5b4fc;
+  --primary-foreground: #0b1020;
+  --danger: #fca5a5;
+  --danger-soft: #3b1219;
+  --success: #86efac;
+  --success-soft: #11301c;
+  --warning: #fcd34d;
+  --warning-soft: #3a2a0a;
+  --neutral-soft: #263050;
+  --ring: #a5b4fc;
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-surface: var(--surface);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-muted: var(--muted);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-neutral-soft: var(--neutral-soft);
+  --color-ring: var(--ring);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+  --container-page: 64rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-sans);
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
 }
